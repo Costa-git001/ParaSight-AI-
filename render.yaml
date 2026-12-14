@@ -1,0 +1,13 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: parasight-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PARASIGHT_DETECTOR
+        value: auto
+      - key: PARASIGHT_REVIEWER_TOKEN
+        generateValue: true
