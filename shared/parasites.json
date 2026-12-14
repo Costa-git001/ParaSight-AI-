@@ -1,0 +1,130 @@
+{
+  "_meta": {
+    "description": "Single source of truth for parasite classes, morphology and 3D model mapping. Read by the backend (GET /api/v1/parasites) and bundled into the frontend.",
+    "sources": [
+      {"name": "CDC DPDx - Giardiasis", "url": "https://www.cdc.gov/dpdx/giardiasis/index.html", "license": "U.S. Government work, public domain (credit: Source: CDC)"},
+      {"name": "CDC DPDx - Amebiasis", "url": "https://www.cdc.gov/dpdx/amebiasis/index.html", "license": "U.S. Government work, public domain (credit: Source: CDC)"},
+      {"name": "CDC DPDx - Cryptosporidiosis", "url": "https://www.cdc.gov/dpdx/cryptosporidiosis/index.html", "license": "U.S. Government work, public domain (credit: Source: CDC)"},
+      {"name": "WHO Bench Aids for the Diagnosis of Intestinal Parasites, 2nd ed. (2019)", "url": "https://www.who.int/publications/i/item/9789241515344", "license": "CC BY-NC-SA 3.0 IGO"}
+    ]
+  },
+  "classes": [
+    {
+      "id": 0,
+      "key": "cryptosporidium",
+      "display_name": "Cryptosporidium spp.",
+      "common_name": "Cryptosporidium oocyst",
+      "disease": "Cryptosporidiosis",
+      "model_key": "cryptosporidium",
+      "accent": "#e0527a",
+      "stages": [
+        {
+          "key": "oocyst",
+          "label": "Oocyst (thick-walled)",
+          "size_um": "4.2 - 5.4",
+          "summary": "Small, round, thick-walled oocyst passed in stool; infective when passed. Sporulated oocysts contain 4 sporozoites.",
+          "features": [
+            {"key": "wall", "label": "Thick, refractile oocyst wall"},
+            {"key": "sporozoites", "label": "4 crescent-shaped sporozoites"},
+            {"key": "residual", "label": "Residual body (granular)"},
+            {"key": "size", "label": "Very small: about 4-6 um, round"}
+          ],
+          "staining": "Modified acid-fast: bright red/pink oocysts on a blue-green background. Not reliably seen on trichrome (appear unstained). Immunofluorescence has the highest sensitivity and specificity."
+        },
+        {
+          "key": "sporozoite",
+          "label": "Sporozoite (released)",
+          "size_um": "about 5 x 1",
+          "summary": "Motile, crescent-shaped stage released from the oocyst in the small intestine; invades epithelial cells. Not normally seen in stool diagnostics.",
+          "features": [
+            {"key": "nucleus", "label": "Single posterior nucleus"},
+            {"key": "apical", "label": "Apical complex (anterior)"},
+            {"key": "body", "label": "Elongated crescent body"}
+          ],
+          "staining": "Educational stage; not a routine diagnostic form."
+        }
+      ],
+      "look_alikes": ["Cyclospora (larger, 8-10 um, variable acid-fast)", "Yeasts (do not stain acid-fast red, may bud)"],
+      "notes": "Distinguishing Cryptosporidium from Giardia is easier than from Cyclospora; size measurement with a calibrated ocular micrometer is key."
+    },
+    {
+      "id": 1,
+      "key": "entamoeba_histolytica",
+      "display_name": "Entamoeba histolytica",
+      "common_name": "Entamoeba histolytica cyst / trophozoite",
+      "disease": "Amebiasis",
+      "model_key": "entamoeba",
+      "accent": "#e8a33d",
+      "stages": [
+        {
+          "key": "cyst",
+          "label": "Cyst",
+          "size_um": "12 - 15 (immature 10.3 - 15.7)",
+          "summary": "Spherical cyst. Mature cysts have 4 nuclei with small central karyosomes and fine, evenly distributed peripheral chromatin. Chromatoid bodies have blunt, rounded ends.",
+          "features": [
+            {"key": "nuclei", "label": "4 nuclei (mature cyst)"},
+            {"key": "karyosome", "label": "Small central karyosome"},
+            {"key": "chromatin", "label": "Fine, even peripheral chromatin"},
+            {"key": "chromatoid", "label": "Chromatoid bodies with blunt, rounded ends"},
+            {"key": "wall", "label": "Cyst wall"}
+          ],
+          "staining": "Iodine wet mount shows nuclei; trichrome shows chromatin pattern and chromatoid bodies."
+        },
+        {
+          "key": "trophozoite",
+          "label": "Trophozoite",
+          "size_um": "15 - 20 (range 10 - 60)",
+          "summary": "Motile amoeboid form with a single nucleus (central karyosome, uniform peripheral chromatin) and finely granular 'ground-glass' cytoplasm. Ingested red blood cells (erythrophagocytosis) are classically associated with E. histolytica.",
+          "features": [
+            {"key": "nucleus", "label": "Single nucleus, central karyosome"},
+            {"key": "rbc", "label": "Ingested red blood cells"},
+            {"key": "pseudopod", "label": "Pseudopodia (directional movement)"},
+            {"key": "cytoplasm", "label": "Finely granular 'ground-glass' cytoplasm"}
+          ],
+          "staining": "Trichrome: ingested RBCs appear as dark inclusions. E. histolytica cannot be separated from E. dispar by morphology alone unless RBCs are seen."
+        }
+      ],
+      "look_alikes": ["Entamoeba dispar / E. moshkovskii (morphologically identical)", "Entamoeba coli (up to 8 nuclei, splinter-like chromatoid bodies)", "Giardia cyst (oval, not round)"],
+      "notes": "The poster reports occasional confusion between E. histolytica and Giardia; check shape (round vs oval) and nuclear detail."
+    },
+    {
+      "id": 2,
+      "key": "giardia",
+      "display_name": "Giardia lamblia (duodenalis)",
+      "common_name": "Giardia cyst / trophozoite",
+      "disease": "Giardiasis",
+      "model_key": "giardia",
+      "accent": "#3fb68b",
+      "stages": [
+        {
+          "key": "cyst",
+          "label": "Cyst",
+          "size_um": "8 - 19 (average 10 - 14)",
+          "summary": "Oval to ellipsoid cyst. Mature cysts have 4 nuclei, immature 2. Nuclei and fibrils (axonemes) are visible in iodine wet mounts and trichrome smears.",
+          "features": [
+            {"key": "wall", "label": "Oval cyst wall with clear halo"},
+            {"key": "nuclei", "label": "4 nuclei (mature) / 2 (immature)"},
+            {"key": "axonemes", "label": "Fibrils / axonemes running lengthwise"},
+            {"key": "median", "label": "Median bodies"}
+          ],
+          "staining": "Iodine wet mount and trichrome; immunofluorescence and antigen tests also used."
+        },
+        {
+          "key": "trophozoite",
+          "label": "Trophozoite",
+          "size_um": "10 - 20 long",
+          "summary": "Pear-shaped, bilaterally symmetrical trophozoite with 2 large nuclei, a ventral sucking disk for attachment, median bodies and 8 flagella.",
+          "features": [
+            {"key": "nuclei", "label": "2 large nuclei ('face' appearance)"},
+            {"key": "disk", "label": "Ventral sucking disk"},
+            {"key": "flagella", "label": "8 flagella (4 pairs)"},
+            {"key": "median", "label": "Median bodies"}
+          ],
+          "staining": "Trichrome-stained smear; trophozoites mostly seen in diarrhoeal stool."
+        }
+      ],
+      "look_alikes": ["Entamoeba cysts (round, different chromatin)", "Yeasts / plant cells"],
+      "notes": "Oval shape and visible axonemes help separate Giardia cysts from Entamoeba cysts."
+    }
+  ]
+}

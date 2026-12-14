@@ -1,0 +1,10 @@
+# Canonical ParaSight AI dataset definition (written automatically by prepare_dataset.py).
+# Class order is fixed so every model version reports the same ids.
+path: ../datasets/parasight      # dataset root
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: cryptosporidium
+  1: entamoeba_histolytica
+  2: giardia

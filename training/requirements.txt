@@ -1,0 +1,5 @@
+# Training dependencies (run on Google Colab with a T4 GPU, or any CUDA machine)
+ultralytics>=8.3,<9      # YOLOv8 implementation - https://github.com/ultralytics/ultralytics (AGPL-3.0)
+roboflow>=1.1            # dataset download client - https://github.com/roboflow/roboflow-python (Apache-2.0)
+pyyaml>=6
+pillow>=10
