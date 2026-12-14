@@ -7,6 +7,9 @@
 | Single server | `npm run build` then `uvicorn app.main:app --host 0.0.0.0 --port 8000` (API serves the built app) | http://host:8000 |
 | Docker | `docker compose up --build -d` | http://host:8080 |
 
+> Note: the Dockerfiles and compose file were written for this release but could not be built in the development
+> environment (no Docker daemon). Run `docker compose up --build` once on your machine and fix any version pins before the demo.
+
 ## Configuration
 All settings are environment variables - see `.env.example`. Important ones: `PARASIGHT_DETECTOR` (`auto`/`yolo`/`demo`),
 `PARASIGHT_MODEL_PATH`, `PARASIGHT_CONF_THRESHOLD`, `PARASIGHT_MAX_UPLOAD_MB`, `PARASIGHT_DATABASE_URL`,

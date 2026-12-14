@@ -50,6 +50,13 @@ print('groups in >1 split:', sum(len(v) > 1 for v in g.values()))
 PY
 ```
 
+## 3b. Training-pipeline smoke test (CPU, no GPU needed)
+`scripts/make_synthetic_dataset.py` builds a tiny drawn dataset in the Roboflow export layout (including the stray
+`ParasiteAI` class). Running prepare -> `train.py --model yolov8n.pt --epochs 3 --device cpu` -> `evaluate.py`, then
+starting the API with `PARASIGHT_DETECTOR=yolo` and those weights, was verified during development: the model card
+threshold was chosen on validation, the API loaded the YOLO weights (`is_demo_model: false`), returned detections
+with and without an ROI, and produced a PDF report. The synthetic weights are meaningless and are not shipped.
+
 ## 4. Usability evaluation (proposal 3.9)
 Participants: 5-8 students + 1-2 supervisors, told the system is not diagnostic. Tasks: (1) analyse a provided image
 with an ROI, (2) explain the confidence score and low-confidence flag, (3) open the 3D model and name two diagnostic

@@ -50,6 +50,7 @@ def main() -> int:
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--out", default="evaluation")
     ap.add_argument("--version", default=None, help="model version label, e.g. parasight-yolov8m-v1")
+    ap.add_argument("--model-name", default="YOLOv8m (Ultralytics) fine-tuned")
     args = ap.parse_args()
 
     from ultralytics import YOLO
@@ -76,10 +77,10 @@ def main() -> int:
 
     version = args.version or f"parasight-yolov8m-{dt.date.today():%Y%m%d}"
     card = {
-        "model_version": version, "model_name": "YOLOv8m (Ultralytics) fine-tuned",
+        "model_version": version, "model_name": args.model_name,
         "supported_classes": [names[i] for i in sorted(names)], "input_size": args.imgsz,
         "threshold": threshold, "threshold_selected_on": "validation split, max mean F1",
-        "test_metrics": result["overall"], "created_at": dt.datetime.utcnow().isoformat() + "Z",
+        "test_metrics": result["overall"], "created_at": dt.datetime.now(dt.timezone.utc).isoformat(),
     }
     (out / "model_card.json").write_text(json.dumps(card, indent=2))
     print(json.dumps(result, indent=2))
