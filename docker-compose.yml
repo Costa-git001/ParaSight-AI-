@@ -1,0 +1,20 @@
+# One-command deployment:  docker compose up --build    then open http://localhost:8080
+# Put trained weights in backend/models/best.pt (+ model_card.json) before building, or mount them (see below).
+services:
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile, args: { INSTALL_ML: "true" } }
+    environment:
+      PARASIGHT_DETECTOR: auto              # yolo | demo | auto
+      PARASIGHT_CORS_ORIGINS: http://localhost:8080
+      # PARASIGHT_REVIEWER_TOKEN: change-me # uncomment to require a token for review/delete
+    volumes:
+      - parasight-data:/data
+      - ./backend/models:/app/backend/models:ro
+    restart: unless-stopped
+  web:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports: ["8080:80"]
+    depends_on: [api]
+    restart: unless-stopped
+volumes:
+  parasight-data:

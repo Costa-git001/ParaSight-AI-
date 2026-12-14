@@ -1,0 +1,90 @@
+{
+  "_note": "Single source of truth for everything ParaSight AI uses. SOURCES.md is generated from this file by scripts/gen_sources.py; the web app's About page renders it directly. Licences were checked against the package metadata or the source page in December 2026; re-check before redistribution.",
+  "sections": [
+    {
+      "title": "Datasets - primary (used for training)",
+      "items": [
+        {"name": "ParasiteAI (Roboflow Universe, workspace 'muriungis-workspace')", "url": "https://universe.roboflow.com/muriungis-workspace/parasiteai", "license": "CC BY 4.0", "use": "Primary training/validation/test data. Bounding boxes for cryptosporidium, entamoeba_histolytica and giardia (2,134 images listed; version 1 has 589). Downloaded by training/download_dataset.py. A stray 'ParasiteAI' label is dropped by prepare_dataset.py. The project poster states the images were gathered from Kaggle and CDC DPDx image libraries; attribute the Roboflow project (CC BY 4.0) when publishing results."}
+      ]
+    },
+    {
+      "title": "Datasets - supplementary (optional, verified open licences)",
+      "items": [
+        {"name": "Cryptosporidium datasets - Lopez Salguero et al. (Zenodo 7657731)", "url": "https://zenodo.org/record/7657731", "license": "CC BY 4.0", "use": "Cryptosporidium and Giardia images with YOLO .txt labels; can be merged with prepare_dataset.py."},
+        {"name": "ParasitoBank - helminths and protozoa in coprological samples (Mendeley Data 10.17632/725hpzpwzf.1)", "url": "https://data.mendeley.com/datasets/725hpzpwzf/1", "license": "CC BY 4.0", "use": "779 images with YOLO boxes; Giardia duodenalis and Entamoeba complex classes map onto ParaSight classes (see ALIASES)."},
+        {"name": "Cryptosporidium spp. and Giardia spp. Parasite Image with Distortion (Mendeley Data vs95hjsmk7)", "url": "https://data.mendeley.com/datasets/vs95hjsmk7/1", "license": "CC BY 4.0", "use": "Robustness testing on distorted images (annotation format must be checked before training)."},
+        {"name": "Smartphone microscopy (oo)cysts of Giardia and Cryptosporidium - Nakarmi et al. (Zenodo 7813183)", "url": "https://zenodo.org/record/7813183", "license": "CC BY 4.0", "use": "Smartphone-microscope images (5.3 GB) - relevant for the phone-capture use case; see arXiv 2304.05339."},
+        {"name": "Protozoan Parasite Image Dataset (Kaggle, ankushmallick)", "url": "https://www.kaggle.com/datasets/ankushmallick/protozoan-parasite-image-dataset", "license": "Not stated on the public page - confirm on Kaggle before use", "use": "Candidate Kaggle source (classification images, three protozoa). Not used by default."}
+      ]
+    },
+    {
+      "title": "Reference material (morphology, life stages, 3D model design)",
+      "items": [
+        {"name": "CDC DPDx - Giardiasis", "url": "https://www.cdc.gov/dpdx/giardiasis/index.html", "license": "U.S. Government work, public domain; credit 'Source: CDC'. Some images are credited to third parties (e.g. state laboratories) and may be restricted.", "use": "Cyst/trophozoite size, nuclei, flagella, ventral disk, median bodies."},
+        {"name": "CDC DPDx - Amebiasis", "url": "https://www.cdc.gov/dpdx/amebiasis/index.html", "license": "U.S. Government work, public domain; credit 'Source: CDC'", "use": "Cyst/trophozoite size, nuclei, karyosome, peripheral chromatin, chromatoid bodies, ingested RBCs."},
+        {"name": "CDC DPDx - Cryptosporidiosis", "url": "https://www.cdc.gov/dpdx/cryptosporidiosis/index.html", "license": "U.S. Government work, public domain; credit 'Source: CDC'", "use": "Oocyst size, sporozoites, modified acid-fast staining appearance."},
+        {"name": "CDC - Use of Agency Materials", "url": "https://www.cdc.gov/other/agencymaterials.html", "license": "Policy page", "use": "Reuse conditions for CDC content: attribution, no endorsement implied, third-party images excepted."},
+        {"name": "WHO - Bench Aids for the Diagnosis of Intestinal Parasites, 2nd ed. (2019)", "url": "https://www.who.int/publications/i/item/9789241515344", "license": "CC BY-NC-SA 3.0 IGO", "use": "Staining procedures used in the virtual lab (saline, iodine, modified acid-fast)."}
+      ]
+    },
+    {
+      "title": "Related research (literature review)",
+      "items": [
+        {"name": "Anantrasirichai et al. (2022) ICIP 2022 Challenge on Parasitic Egg Detection and Classification", "url": "https://arxiv.org/abs/2208.06063", "license": "arXiv preprint", "use": "State of the art; the Chula 11-class egg dataset (IEEE DataPort, registration required) covers helminth eggs, not the three protozoa targeted here."},
+        {"name": "Nakarmi et al. Deep-learning assisted detection of (oo)cysts of Giardia and Cryptosporidium on smartphone microscopy images", "url": "https://arxiv.org/abs/2304.05339", "license": "arXiv preprint", "use": "Closest related work: YOLO-family detectors for Giardia/Cryptosporidium on phone microscopes."},
+        {"name": "Oyibo et al. (2024) A lightweight deep-learning model for parasite egg detection in microscopy images. Parasites & Vectors", "url": "https://doi.org/10.1186/s13071-024-06503-2", "license": "Open access (CC BY 4.0)", "use": "Lightweight detector design and robustness to imaging conditions."},
+        {"name": "ParasitoBank data article (PMC11786663)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11786663/", "license": "CC BY 4.0", "use": "Dataset description and annotation method."},
+        {"name": "LIDS-UNICAMP intestinal parasites datasets", "url": "https://github.com/LIDS-UNICAMP/intestinal-parasites-datasets", "license": "See repository", "use": "Cited in the proposal as a candidate source (segmentation masks)."}
+      ]
+    },
+    {
+      "title": "Model and training",
+      "items": [
+        {"name": "Ultralytics YOLOv8 (yolov8m.pt, COCO-pretrained)", "url": "https://github.com/ultralytics/ultralytics", "license": "AGPL-3.0 (Enterprise licence needed for closed-source commercial use)", "use": "Object detector architecture and pretrained weights; training, validation, inference."},
+        {"name": "PyTorch", "url": "https://github.com/pytorch/pytorch", "license": "BSD-3-Clause", "use": "Deep-learning runtime used by Ultralytics."},
+        {"name": "roboflow (Python package)", "url": "https://github.com/roboflow/roboflow-python", "license": "Apache-2.0", "use": "Dataset download in YOLOv8 format."},
+        {"name": "PyYAML", "url": "https://github.com/yaml/pyyaml", "license": "MIT", "use": "Reading/writing data.yaml."},
+        {"name": "Google Colab (Tesla T4 GPU runtime)", "url": "https://colab.research.google.com/", "license": "Hosted service (Google terms of service)", "use": "Training environment for the notebook."},
+        {"name": "Roboflow (annotation platform)", "url": "https://roboflow.com/", "license": "Hosted service (Roboflow terms)", "use": "Bounding-box annotation and dataset versioning."}
+      ]
+    },
+    {
+      "title": "Backend libraries",
+      "items": [
+        {"name": "FastAPI", "url": "https://github.com/fastapi/fastapi", "license": "MIT", "use": "REST API framework and OpenAPI docs."},
+        {"name": "Uvicorn", "url": "https://github.com/encode/uvicorn", "license": "BSD-3-Clause", "use": "ASGI server."},
+        {"name": "python-multipart", "url": "https://github.com/Kludex/python-multipart", "license": "Apache-2.0", "use": "Multipart image uploads."},
+        {"name": "SQLAlchemy", "url": "https://github.com/sqlalchemy/sqlalchemy", "license": "MIT", "use": "ORM / database access."},
+        {"name": "SQLite", "url": "https://www.sqlite.org/copyright.html", "license": "Public domain", "use": "Default database (PostgreSQL supported via PARASIGHT_DATABASE_URL)."},
+        {"name": "Pillow", "url": "https://github.com/python-pillow/Pillow", "license": "MIT-CMU (HPND)", "use": "Image decoding, validation, metadata stripping, annotation."},
+        {"name": "NumPy", "url": "https://github.com/numpy/numpy", "license": "BSD-3-Clause", "use": "Image-quality metrics and demo detector."},
+        {"name": "ReportLab", "url": "https://www.reportlab.com/opensource/", "license": "BSD", "use": "PDF preliminary reports."},
+        {"name": "pytest", "url": "https://github.com/pytest-dev/pytest", "license": "MIT", "use": "Automated tests."},
+        {"name": "HTTPX", "url": "https://github.com/encode/httpx", "license": "BSD-3-Clause", "use": "Test client transport."}
+      ]
+    },
+    {
+      "title": "Frontend libraries",
+      "items": [
+        {"name": "React / React DOM", "url": "https://github.com/facebook/react", "license": "MIT", "use": "User interface."},
+        {"name": "React Router", "url": "https://github.com/remix-run/react-router", "license": "MIT", "use": "Page routing."},
+        {"name": "three.js", "url": "https://github.com/mrdoob/three.js", "license": "MIT", "use": "WebGL 3D rendering."},
+        {"name": "React Three Fiber (@react-three/fiber)", "url": "https://github.com/pmndrs/react-three-fiber", "license": "MIT", "use": "React renderer for three.js."},
+        {"name": "@react-three/drei", "url": "https://github.com/pmndrs/drei", "license": "MIT", "use": "OrbitControls and ContactShadows helpers."},
+        {"name": "Vite and @vitejs/plugin-react", "url": "https://github.com/vitejs/vite", "license": "MIT", "use": "Dev server and production build."},
+        {"name": "Vitest", "url": "https://github.com/vitest-dev/vitest", "license": "MIT", "use": "Frontend unit tests."}
+      ]
+    },
+    {
+      "title": "Assets and tooling",
+      "items": [
+        {"name": "3D parasite models", "url": "frontend/src/components/three/", "license": "Original work in this repository (procedural geometry in code)", "use": "Built from three.js primitives using CDC DPDx morphology; no third-party 3D assets or textures. (The poster mentions Blender; Blender-made .glb models can replace these later.)"},
+        {"name": "Virtual-lab microscope fields", "url": "frontend/src/lib/fieldRenderer.js", "license": "Original work (procedurally drawn at runtime)", "use": "No third-party images are bundled with the app."},
+        {"name": "Icons and logo", "url": "frontend/public/favicon.svg", "license": "Original work; emoji are rendered by the user's system font", "use": "UI icons."},
+        {"name": "Docker / Docker Compose", "url": "https://www.docker.com/", "license": "Apache-2.0 (Docker Engine / Compose)", "use": "Containerised deployment."},
+        {"name": "nginx (official image)", "url": "https://hub.docker.com/_/nginx", "license": "BSD-2-Clause", "use": "Serves the built frontend and proxies /api in Docker."},
+        {"name": "python:3.11-slim and node:22-alpine images", "url": "https://hub.docker.com/_/python", "license": "PSF / MIT (see image docs)", "use": "Container base images."}
+      ]
+    }
+  ]
+}

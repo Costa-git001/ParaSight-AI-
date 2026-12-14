@@ -92,6 +92,31 @@ class DemoDetector:
         return float(edges[int(np.nanargmax(sigma_b))])
 
     @staticmethod
+    def _fill_holes(mask: np.ndarray) -> np.ndarray:
+        """Binary hole filling: background not reachable from the border becomes foreground
+        (turns a cyst outline with internal nuclei into a solid object)."""
+        h, w = mask.shape
+        outside = np.zeros_like(mask, dtype=bool)
+        q = deque()
+        for y in range(h):
+            for x in (0, w - 1):
+                if not mask[y, x] and not outside[y, x]:
+                    outside[y, x] = True
+                    q.append((y, x))
+        for x in range(w):
+            for y in (0, h - 1):
+                if not mask[y, x] and not outside[y, x]:
+                    outside[y, x] = True
+                    q.append((y, x))
+        while q:
+            y, x = q.popleft()
+            for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                if 0 <= ny < h and 0 <= nx < w and not mask[ny, nx] and not outside[ny, nx]:
+                    outside[ny, nx] = True
+                    q.append((ny, nx))
+        return ~outside
+
+    @staticmethod
     def _components(mask: np.ndarray):
         h, w = mask.shape
         seen = np.zeros_like(mask, dtype=bool)
@@ -121,26 +146,33 @@ class DemoDetector:
         g = np.asarray(ImageOps.grayscale(small), dtype=np.float32)
         diff = np.abs(g - np.median(g))
         thr = max(18.0, self._otsu(diff))
-        mask = diff > thr
+        mask = self._fill_holes(diff > thr)
         total = mask.size
-        comps = [c for c in self._components(mask) if 0.002 * total <= c[0] <= 0.25 * total]
-        comps.sort(key=lambda c: c[0], reverse=True)
-        out = []
         short_side = min(g.shape)
-        for area, x1, y1, x2, y2 in comps[:3]:
+        candidates = []
+        for area, x1, y1, x2, y2 in self._components(mask):
+            if not 0.0008 * total <= area <= 0.25 * total:
+                continue
             bw, bh = x2 - x1 + 1, y2 - y1 + 1
             aspect = max(bw, bh) / max(1, min(bw, bh))
             fill = area / (bw * bh)
-            rel = max(bw, bh) / short_side
-            if aspect > 2.2 or fill < 0.35:
+            if aspect > 2.2 or fill < 0.5:
                 continue  # debris-like: elongated or ragged
-            if rel < 0.10:
-                cls = "cryptosporidium"
-            elif aspect > 1.2:
-                cls = "giardia"
+            # Ellipses fill pi/4 (~0.785) of their bounding box; irregular debris deviates from that.
+            roundness = max(0.0, 1 - abs(fill - 0.785) / 0.3)
+            candidates.append((roundness * area ** 0.5, area, x1, y1, x2, y2, aspect, fill, roundness))
+        candidates.sort(reverse=True)
+        out = []
+        for _, area, x1, y1, x2, y2, aspect, fill, roundness in candidates[:3]:
+            bw, bh = x2 - x1 + 1, y2 - y1 + 1
+            rel = max(bw, bh) / short_side
+            if aspect > 1.25:
+                cls = "giardia"  # oval
+            elif rel < 0.06:
+                cls = "cryptosporidium"  # small and round
             else:
-                cls = "entamoeba_histolytica"
-            conf = round(min(self.MAX_CONF, 0.2 + 0.25 * fill), 3)
+                cls = "entamoeba_histolytica"  # larger and round
+            conf = round(min(self.MAX_CONF, 0.15 + 0.3 * roundness), 3)
             pad = 2
             out.append(RawDetection(cls, conf, max(0, (x1 - pad) / scale), max(0, (y1 - pad) / scale),
                                     min(W, (x2 + 1 + pad) / scale), min(H, (y2 + 1 + pad) / scale)))
