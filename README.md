@@ -3,6 +3,10 @@
 **AI-assisted parasite identification and interactive 3D microscopy learning system**
 
 
+**Team:** John Nyongesa (SCT212-0710/2022) - mobile/web app and system integration ·
+Micah Sagero (SCT212-0056/2023) - backend, database and quality assurance ·
+Eugene Kipkoech (SCT212-0477/2023) - AI and computer vision. **Supervisor:** Mr Waweru.
+
 ParaSight AI lets a student or laboratory trainee upload or capture a stool-microscopy image, detects
 *Giardia lamblia*, *Entamoeba histolytica* and *Cryptosporidium* (oo)cysts with a **YOLOv8-Medium** model, shows each
 detection with a bounding box, class and confidence, maps it to an **interactive 3D model** of the parasite (life-stage

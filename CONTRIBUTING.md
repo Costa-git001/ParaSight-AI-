@@ -2,7 +2,6 @@
 
 Roles (from the proposal): **Micah Sagero** - backend, database, QA; **Eugene Kipkoech** - AI & computer vision
 (`training/`, `backend/app/services/detector.py`); **John Nyongesa** - frontend/mobile and integration (`frontend/`).
-Adjust to your actual team.
 
 1. Create a GitHub repository, push this code to `main`, and protect `main` (require a pull request and passing CI).
 2. Work on feature branches: `feature/<short-name>`, `fix/<issue-number>-<name>`, `model/<version>`.

@@ -8,6 +8,8 @@ export default function About({ health }) {
         <p>ParaSight AI is a JKUAT Year 4 capstone prototype that combines a YOLOv8-Medium object detector for
           <i> Giardia lamblia</i>, <i>Entamoeba histolytica</i> and <i>Cryptosporidium</i> with interactive 3D parasite
           models and a virtual microscopy laboratory.</p>
+        <p className="small"><b>Team:</b> John Nyongesa (mobile/web app & integration), Micah Sagero (backend, database & QA),
+          Eugene Kipkoech (AI & computer vision). <b>Supervisor:</b> Mr Waweru.</p>
         <div className="alert warn small"><b>Intended use:</b> education and first-pass screening support only. It does not diagnose patients,
           recommend treatment or replace qualified laboratory confirmation. Confidence scores are model outputs, not probabilities of infection.
           Do not upload images containing patient names or identifiers.</div>
