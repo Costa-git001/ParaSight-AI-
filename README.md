@@ -51,6 +51,12 @@ Every dataset, library, model, tool and asset, with its source URL and licence, 
 
 ---
 
+## Quick start on Windows (easiest)
+
+1. Install **Python 3.11** (https://www.python.org/downloads/, tick *Add python.exe to PATH*) and **Node.js LTS** (https://nodejs.org/).
+2. Download the project (GitHub -> *Code* -> *Download ZIP*) and unzip it, e.g. to `C:\Users\<you>\Documents\ParaSight-AI-`.
+3. Double-click **`start-windows.bat`** in that folder. The first run installs everything, then opens http://localhost:8000.
+
 ## Quick start (local, about 5 minutes)
 
 Requirements: Python 3.10+ and Node.js 20+.
