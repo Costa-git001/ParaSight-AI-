@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest>=8                 # https://github.com/pytest-dev/pytest (MIT)
+httpx>=0.27               # https://github.com/encode/httpx (BSD-3-Clause), used by FastAPI TestClient

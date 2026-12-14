@@ -1,0 +1,8 @@
+# ParaSight AI backend - every package is listed with its source and licence in SOURCES.md
+fastapi>=0.115            # https://github.com/fastapi/fastapi (MIT)
+uvicorn[standard]>=0.30   # https://github.com/encode/uvicorn (BSD-3-Clause)
+python-multipart>=0.0.9   # https://github.com/Kludex/python-multipart (Apache-2.0)
+sqlalchemy>=2.0           # https://github.com/sqlalchemy/sqlalchemy (MIT)
+pillow>=10.4              # https://github.com/python-pillow/Pillow (MIT-CMU)
+numpy>=1.26               # https://github.com/numpy/numpy (BSD-3-Clause)
+reportlab>=4.2            # https://www.reportlab.com/opensource/ (BSD)
