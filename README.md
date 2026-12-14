@@ -1,13 +1,13 @@
 # ParaSight AI
 
 **AI-assisted parasite identification and interactive 3D microscopy learning system**
-JKUAT - BSc Computer Technology, Year 4 capstone.
+
 
 ParaSight AI lets a student or laboratory trainee upload or capture a stool-microscopy image, detects
 *Giardia lamblia*, *Entamoeba histolytica* and *Cryptosporidium* (oo)cysts with a **YOLOv8-Medium** model, shows each
 detection with a bounding box, class and confidence, maps it to an **interactive 3D model** of the parasite (life-stage
 toggle, clickable diagnostic features), keeps a **human reviewer** in the loop and produces a **preliminary PDF report**.
-A **virtual laboratory** walks learners through slide preparation, microscopy, AI analysis and 3D exploration.
+A **virtual laboratory** walks us through slide preparation, microscopy, AI analysis and 3D exploration.
 
 > **Educational and screening-support prototype only.** It does not diagnose patients or recommend treatment. Every AI
 > output is preliminary and must be confirmed by a qualified laboratory professional.
